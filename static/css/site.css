@@ -1,0 +1,13 @@
+body {
+background-color: #f5f5f5;
+font-family: Exo, Arial, sans-serif;
+}
+.container {
+padding: 20px;
+background-color: white;
+border-radius: 8px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+h1, h2 { color: #2A628F; }
+.btn-primary { background-color: #b43774; border-color: #b43774; }
+.btn-primary:hover { background-color: #1f4d6b; border-color: #1f4d6b; }

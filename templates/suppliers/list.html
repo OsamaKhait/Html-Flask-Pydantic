@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Liste des fournisseurs - Fondation Alia{% endblock %}
+
+
+{% block content %}
+<h2 class="text-center">Liste des fournisseurs</h2>
+
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Fournisseur</th>
+                <th>Adresse</th>
+                <th>Mail</th>
+                <th>Téléphone</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in suppliers %}
+            <tr>
+                <td>{{ s.name }}</td>
+                <td>{{ s.address }}</td>
+                <td>{{ s.email }}</td>
+                <td>{{ s.phone }}</td>
+                <td class="text-end">
+                    <a href="{{ url_for('edit_supplier', supplier_id=s.id) }}"
+                        class="btn btn-sm btn-primary">Modifier</a>
+                    <form action="{{ url_for('delete_supplier', supplier_id=s.id) }}" method="post" class="d-inline"
+                        onsubmit="return confirm('Supprimer ce fournisseur ?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center text-muted">Aucun fournisseur pour le moment.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
